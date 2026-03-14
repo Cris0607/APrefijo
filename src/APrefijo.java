@@ -71,4 +71,24 @@ public class APrefijo<E> {
 
         return new LinkedList<>();
     }
+
+    public LinkedList<E> buscar(String palabra) {
+        APrefijo<E> actual = this;
+
+        for (int i = 0; i < palabra.length(); i++) {
+            char c = palabra.charAt(i);
+
+            if (!actual.hijos.containsKey(c)) {
+                return new LinkedList<>(); // la palabra no existe
+            }
+
+            actual = actual.hijos.get(c);
+        }
+
+        if (actual.finNombre) {
+            return actual.datos; // retorna todo lo asociado
+        }
+
+        return new LinkedList<>(); // existe el camino, pero no la palabra completa
+    }
 }
